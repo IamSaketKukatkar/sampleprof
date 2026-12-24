@@ -1,0 +1,5 @@
+main;parse;tokenize 40
+main;parse 10
+# synthetic, CRLF line endings on purpose
+main;render;draw 🔥 25
+main;render 25
