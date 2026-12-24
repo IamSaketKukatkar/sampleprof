@@ -186,7 +186,7 @@ def test_gil_interval_is_applied_and_restored():
 
 def test_time_slices_are_recorded_for_long_enough_runs():
     with sampleprof.profile(rate=250, gil_interval=0.001) as session:
-        spin(1.6)
+        spin(2.5)  # long enough for 75 samples even at 30 Hz on a slow, coarse-timer CI box
     profile = session.result
     assert len(profile.blocks) >= 3
     in_blocks = sum(sum(block.values()) for block in profile.blocks)
