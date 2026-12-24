@@ -77,15 +77,25 @@ Everything below was measured on **24 Dec 2026** on a **MacBook with an Apple
 M5 (10 cores), macOS 26.6, CPython 3.12.16**. The raw output of every run is
 in [`docs/results/`](docs/results/).
 
-**Read this first: the machine was busy.** Other CPU-heavy jobs were running
-on the laptop the whole time (load average between 20 and 56 on 10 cores; each
-results file records it). That has three effects. Wall-clock timings are
-noisy. The sampler often achieved 50 to 80 samples a second instead of the
-100 asked for. And programs took longer than their CPU time. It does **not**
-spoil the accuracy results, because each workload measures its own true split
-with a clock *in the same run* the profiler watched. It does blur the overhead
-results, which is why they are given in CPU time as well as wall-clock time.
-None of the runs were repeated to get nicer numbers.
+**Read this first: most of these runs were made on a busy machine.** For
+sections 1, 2 and 4 and for the worked example, other CPU-heavy jobs were
+running on the laptop the whole time (load average between 20 and 56 on 10
+cores; each results file records it). That has three effects. Wall-clock
+timings are noisy. The sampler often achieved 50 to 80 samples a second
+instead of the 100 asked for. And programs took longer than their CPU time.
+It does **not** spoil the accuracy results, because each workload measures
+its own true split with a clock *in the same run* the profiler watched.
+
+It would spoil timings, so the three timing benchmarks (overhead in
+section 3, the GIL hand-over measurement quoted there, and the reading
+commands in section 5) were measured again later the same day,
+2026-12-24, with nothing else running: the 1-minute load average was 2.1,
+1.3 and 1.5 at the start of those three runs and between 1.5 and 2.6 when
+checked during the ten-minute overhead run. The laptop was on battery and in
+Low Power Mode, so absolute times may be better when plugged in. Those
+sections show the idle-machine numbers. No run was repeated to pick a nicer
+result: each of the three was run once on the idle machine and that run is
+what is shown.
 
 ### 1. Accuracy against a known answer
 
@@ -238,63 +248,70 @@ the whole process, so it includes the sampler thread's own work.
 
 | workload | condition | CPU seconds | CPU overhead (95 % interval) | wall overhead (95 % interval) | rate got |
 |---|---|---|---|---|---|
-| json | no profiler | 1.653 | | | |
-| | sampleprof 10 Hz | 1.637 | -1.0 % [-2.8, +0.9] | +6.9 % [-22.3, +45.1] | 9 Hz |
-| | **sampleprof 100 Hz (default)** | 1.630 | **-1.4 % [-3.4, +0.7]** | +1.4 % [-24.8, +36.6] | 64 Hz |
-| | sampleprof 1000 Hz asked | 1.614 | -2.4 % [-4.4, -0.4] | -8.4 % [-31.7, +22.5] | 126 Hz |
-| | 1000 Hz, `--gil-interval 0.0005` | 1.685 | +1.9 % [-0.7, +4.8] | -4.6 % [-29.3, +28.4] | 503 Hz |
-| | cProfile | 8.958 | **+441.8 % [+432.3, +451.2]** | +449.7 % [+311.9, +634.3] | |
-| regex | no profiler | 1.587 | | | |
-| | sampleprof 10 Hz | 1.570 | -1.1 % [-2.1, -0.1] | -4.2 % [-14.6, +7.3] | 9 Hz |
-| | **sampleprof 100 Hz (default)** | 1.581 | **-0.4 % [-1.6, +0.8]** | -0.2 % [-12.3, +13.7] | 58 Hz |
-| | sampleprof 1000 Hz asked | 1.562 | -1.6 % [-2.8, -0.2] | -11.7 % [-19.6, -2.8] | 158 Hz |
-| | 1000 Hz, `--gil-interval 0.0005` | 1.637 | +3.1 % [+1.7, +4.7] | -17.0 % [-25.1, -7.7] | 524 Hz |
-| | cProfile | 4.244 | **+167.4 % [+164.8, +169.8]** | +169.8 % [+142.2, +200.2] | |
-| ast | no profiler | 1.952 | | | |
-| | sampleprof 10 Hz | 1.957 | +0.3 % [-1.2, +1.8] | +4.9 % [-11.0, +22.8] | 10 Hz |
-| | **sampleprof 100 Hz (default)** | 1.977 | **+1.3 % [-0.4, +3.1]** | +4.0 % [-10.5, +20.1] | 58 Hz |
-| | sampleprof 1000 Hz asked | 1.968 | +0.8 % [-0.9, +2.6] | -7.8 % [-20.1, +6.3] | 161 Hz |
-| | 1000 Hz, `--gil-interval 0.0005` | 2.017 | +3.3 % [+1.7, +5.0] | -14.8 % [-26.8, -1.2] | 503 Hz |
-| | cProfile | 5.326 | **+172.9 % [+169.6, +176.3]** | +166.0 % [+130.0, +208.8] | |
-| difflib | no profiler | 1.189 | | | |
-| | sampleprof 10 Hz | 1.204 | +1.2 % [+0.2, +2.2] | +3.2 % [-7.6, +16.4] | 10 Hz |
-| | **sampleprof 100 Hz (default)** | 1.205 | **+1.3 % [+0.2, +2.4]** | +1.1 % [-8.5, +12.5] | 67 Hz |
-| | sampleprof 1000 Hz asked | 1.198 | +0.7 % [-0.8, +2.3] | -17.9 % [-24.8, -9.4] | 192 Hz |
-| | 1000 Hz, `--gil-interval 0.0005` | 1.266 | +6.4 % [+5.0, +7.8] | -13.9 % [-22.0, -4.1] | 626 Hz |
-| | cProfile | 3.100 | **+160.6 % [+157.8, +163.2]** | +164.0 % [+141.2, +192.2] | |
+| json | no profiler | 1.124 | | | |
+| | sampleprof 10 Hz | 1.128 | +0.4 % [-0.1, +0.9] | +0.4 % [-0.2, +0.9] | 10 Hz |
+| | **sampleprof 100 Hz (default)** | 1.128 | **+0.4 % [-0.2, +0.9]** | +0.3 % [-0.2, +0.9] | 79 Hz |
+| | sampleprof 1000 Hz asked | 1.133 | +0.9 % [+0.3, +1.5] | +0.8 % [+0.1, +1.5] | 101 Hz |
+| | 1000 Hz, `--gil-interval 0.0005` | 1.166 | +3.7 % [+3.1, +4.5] | +3.0 % [+2.3, +3.8] | 788 Hz |
+| | cProfile | 5.532 | **+392.3 % [+389.4, +395.4]** | +392.7 % [+389.5, +396.2] | |
+| regex | no profiler | 0.949 | | | |
+| | sampleprof 10 Hz | 0.956 | +0.7 % [+0.4, +1.0] | +0.7 % [+0.4, +1.0] | 10 Hz |
+| | **sampleprof 100 Hz (default)** | 0.967 | **+1.8 % [+1.3, +2.5]** | +1.7 % [+1.2, +2.3] | 80 Hz |
+| | sampleprof 1000 Hz asked | 0.967 | +1.9 % [+1.5, +2.2] | +1.7 % [+1.4, +2.1] | 102 Hz |
+| | 1000 Hz, `--gil-interval 0.0005` | 0.994 | +4.7 % [+4.4, +4.9] | +3.9 % [+3.6, +4.1] | 791 Hz |
+| | cProfile | 2.725 | **+187.1 % [+185.9, +188.2]** | +187.1 % [+185.9, +188.2] | |
+| ast | no profiler | 1.013 | | | |
+| | sampleprof 10 Hz | 1.016 | +0.3 % [-0.1, +0.6] | +0.2 % [-0.1, +0.6] | 10 Hz |
+| | **sampleprof 100 Hz (default)** | 1.023 | **+1.0 % [+0.6, +1.4]** | +0.8 % [+0.5, +1.2] | 97 Hz |
+| | sampleprof 1000 Hz asked | 1.021 | +0.9 % [+0.6, +1.2] | +0.7 % [+0.4, +1.0] | 114 Hz |
+| | 1000 Hz, `--gil-interval 0.0005` | 1.054 | +4.1 % [+3.5, +4.7] | +3.3 % [+2.7, +4.0] | 735 Hz |
+| | cProfile | 3.153 | **+211.4 % [+210.2, +212.5]** | +211.3 % [+210.1, +212.5] | |
+| difflib | no profiler | 0.673 | | | |
+| | sampleprof 10 Hz | 0.690 | +2.5 % [+1.2, +4.1] | +2.4 % [+1.2, +4.0] | 10 Hz |
+| | **sampleprof 100 Hz (default)** | 0.689 | **+2.3 % [+1.7, +3.0]** | +2.2 % [+1.6, +2.9] | 99 Hz |
+| | sampleprof 1000 Hz asked | 0.690 | +2.5 % [+2.0, +3.0] | +2.3 % [+1.9, +2.8] | 125 Hz |
+| | 1000 Hz, `--gil-interval 0.0005` | 0.712 | +5.8 % [+5.1, +6.7] | +4.9 % [+4.2, +5.8] | 997 Hz |
+| | cProfile | 1.810 | **+168.8 % [+167.7, +170.0]** | +168.8 % [+167.7, +170.0] | |
 
 How to read it, honestly:
 
-* **In CPU time, the default 100 Hz costs between -1.4 % and +1.3 %**, and
-  three of the four intervals include zero. That is "too small to measure
-  with 15 runs on this machine", not "free". The sampler thread itself used
-  about 60 microseconds of CPU per sample, which at 100 samples a second
-  would be about 0.6 % of one core.
-* **cProfile costs +161 % to +442 % CPU** on the same workloads, and it does
+* **The default 100 Hz costs between +0.4 % and +2.3 % CPU**, and the
+  wall-clock figure is the same to within 0.2 points (+0.3 % to +2.2 %). One
+  of the four intervals (`json`) includes zero; the other three do not, so
+  the cost is small but real. The sampler thread itself used about 25 to 30
+  microseconds of CPU per sample, which at 100 samples a second would be
+  about 0.3 % of one core. The measured overhead is larger than that on
+  three workloads; the rest is presumably the cost of handing the GIL back
+  and forth, which was not measured separately.
+* **cProfile costs +169 % to +392 % CPU** on the same workloads, and it does
   not slow everything equally, which is what bent its percentages in
   section 2.
-* **`--gil-interval 0.0005` is measurable: +2 % to +6 % CPU.** That is the
-  price of roughly 500 samples a second.
-* **The wall-clock columns are not good enough to conclude anything about
-  sampleprof.** The machine was busy, the four workloads were measured at the
-  same time as each other, and the intervals are 20 to 70 points wide. Some
-  1000 Hz rows even show the profiled program finishing *sooner* than the
-  unprofiled one, with an interval that excludes zero. This README does not
-  claim the profiler makes programs faster; the likely cause is how macOS
-  schedules a process that wakes up often on an overloaded machine, and that
-  was not investigated. A wall-clock overhead figure for sampleprof needs a
-  quiet machine, and there is none here.
-* An earlier, busier run of the same benchmark is kept as
-  [`overhead_busy_machine.txt`](docs/results/overhead_busy_machine.txt). It
-  shows the same picture (100 Hz: -1.6 % to +1.5 % CPU; cProfile: +160 % to
-  +440 %).
-* **Asking for 100 Hz gave 58 to 67 Hz here**, and asking for 1000 Hz gave
-  126 to 192 Hz. Part of that is the GIL ceiling explained below and part is
-  the busy machine. `benchmarks/gil_latency.py`, run when the machine was
-  quieter, measured a sleeping thread waking 7.4 ms late (median) against a
-  spinning main thread at the default 5 ms switch interval, which is a
-  ceiling of about 122 wake-ups a second, and 1.3 ms late (444 a second) at
-  0.5 ms.
+* **`--gil-interval 0.0005` costs +3.7 % to +5.8 % CPU.** That is the price
+  of 735 to 997 samples a second.
+* **`difflib` costs about the same at every rate**: +2.5 % at 10 Hz, +2.3 %
+  at 100 Hz and +2.5 % when asking for 1000 Hz. It is the shortest workload
+  (0.67 s), so this looks like a fixed cost rather than a cost per sample.
+  That was not investigated.
+* **Wall-clock and CPU overhead agree on an idle machine.** Every wall-clock
+  interval for sampleprof is less than 3 points wide and no row shows the
+  profiled program finishing sooner than the unprofiled one.
+* An earlier run of the same benchmark on a busy machine (load average 21.7
+  at the start, the four workloads measured at the same time as each other)
+  is kept as
+  [`overhead_busy_machine.txt`](docs/results/overhead_busy_machine.txt) to
+  show what load does to this measurement. Its CPU-time figures are close
+  to the ones above (100 Hz: -1.6 % to +1.5 %; cProfile: +160 % to +440 %),
+  but its wall-clock intervals are 29 to 71 points wide for sampleprof and
+  some rows show the profiled program finishing *sooner* than the unprofiled
+  one. Its "no profiler" CPU times are also 49 % to 94 % higher than on the
+  idle machine (`json`: 1.678 s against 1.124 s). A wall-clock overhead
+  figure for a sampling profiler needs a quiet machine.
+* **Asking for 100 Hz gave 79 to 99 Hz**, and asking for 1000 Hz gave 101 to
+  125 Hz. That is the GIL ceiling explained below.
+  `benchmarks/gil_latency.py`, also run on the idle machine, measured a
+  sleeping thread waking 6.6 ms late (median) against a spinning main thread
+  at the default 5 ms switch interval, which came to 124 wake-ups a second,
+  and 1.3 ms late (443 a second) at 0.5 ms.
 
 ### 4. Does the diff tell real changes from noise?
 
@@ -339,10 +356,10 @@ functions; best of 3):
 
 | command | seconds | stacks per second |
 |---|---|---|
-| `top` | 2.99 | 66,936 |
-| `folded` | 2.87 | 69,720 |
-| `flame` (writes a 35 kB page) | 9.96 | 20,077 |
-| `diff` (file against itself) | 4.03 | 49,669 |
+| `top` | 2.02 | 98,877 |
+| `folded` | 2.14 | 93,462 |
+| `flame` (writes a 35 kB page) | 7.48 | 26,753 |
+| `diff` (file against itself) | 3.09 | 64,686 |
 
 Real profiles are far smaller: the 20-second example below is a 61 kB file
 with a few hundred distinct stacks.
@@ -441,13 +458,14 @@ Standard CPython lets only one thread run Python code at a time (the GIL).
 The sampler is a Python thread, so to take a sample it has to *get* the GIL
 from your program, and a running thread only gives it up after the "switch
 interval", 5 ms by default. Measured on the test machine, the hand-over took
-about 7.4 ms. So against a busy single-threaded program the sampler cannot
+about 6.6 ms. So against a busy single-threaded program the sampler cannot
 take much more than about 120 samples a second, whatever rate you ask for.
 `sampleprof run` tells you the rate it actually achieved, and prints a note
 if it is well below what you asked for.
 
 `--gil-interval 0.0005` lowers the switch interval while profiling, which
-raises the ceiling (measured: 410 to 680 Hz achieved when asking for 1000)
+raises the ceiling (measured: 735 to 997 Hz achieved when asking for 1000 on an idle machine,
+410 to 680 Hz on a busy one)
 at the price of more overhead (table above). It changes how often your own
 threads switch too, so it is off unless you ask for it.
 
@@ -696,9 +714,11 @@ timers are coarse. To regenerate the numbers in this README (about an hour):
 .venv/bin/python benchmarks/throughput.py
 ```
 
-The overhead table above was measured with one `overhead.py` process per
-workload running at the same time (`--workloads NAME --parts DIR` four times,
-then `--from-parts DIR`), to fit the run into the time available.
+The overhead table above comes from the plain `overhead.py` command: one
+process, the four workloads one after another, about ten minutes. The
+earlier busy-machine run kept in `overhead_busy_machine.*` used one
+`overhead.py` process per workload running at the same time
+(`--workloads NAME --parts DIR` four times, then `--from-parts DIR`).
 
 ## License
 

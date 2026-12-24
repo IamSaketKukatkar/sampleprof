@@ -1,9 +1,9 @@
 Reading commands on a synthetic 28.0 MB profile (200,000 distinct stacks x 12 frames, 3,000 functions). Flame graph HTML produced: 35 kB (paths under 0.01% are left out).
-{"date_utc": "2026-12-24T14:15:44+00:00", "python": "3.12.16", "implementation": "CPython", "gil_enabled": true, "system": "Darwin", "release": "25.6.0", "machine": "arm64", "cpu_count": 10, "load_average_at_start": [8.25, 19.25, 26.72]}
+{"date_utc": "2026-12-24T15:30:50+00:00", "python": "3.12.16", "implementation": "CPython", "gil_enabled": true, "system": "Darwin", "release": "25.6.0", "machine": "arm64", "cpu_count": 10, "load_average_at_start": [1.46, 1.55, 1.75]}
 
 command                     seconds (best of 3)  MB/s  stacks/s
 --------------------------  -------------------  ----  --------
-top                         2.99                 9.4   66,936
-folded                      2.87                 9.8   69,720
-flame                       9.96                 2.8   20,077
-diff (file against itself)  4.03                 7.0   49,669
+top                         2.02                 13.8  98,877
+folded                      2.14                 13.1  93,462
+flame                       7.48                 3.7   26,753
+diff (file against itself)  3.09                 9.1   64,686

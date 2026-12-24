@@ -1,21 +1,21 @@
 Lateness of a sleeping thread's wake-up (2 s per row).
-{"date_utc": "2026-12-24T14:15:08+00:00", "python": "3.12.16", "implementation": "CPython", "gil_enabled": true, "system": "Darwin", "release": "25.6.0", "machine": "arm64", "cpu_count": 10, "load_average_at_start": [9.92, 20.88, 27.59]}
+{"date_utc": "2026-12-24T15:30:07+00:00", "python": "3.12.16", "implementation": "CPython", "gil_enabled": true, "system": "Darwin", "release": "25.6.0", "machine": "arm64", "cpu_count": 10, "load_average_at_start": [1.33, 1.54, 1.76]}
 
 main thread         switch interval ms  sleep asked ms  median late ms  p90 late ms  wake-ups per second
 ------------------  ------------------  --------------  --------------  -----------  -------------------
-idle (time.sleep)   5                   10              3.20            5.01         78
-idle (time.sleep)   5                   1               0.51            0.51         681
-idle (time.sleep)   1                   10              3.14            5.01         78
-idle (time.sleep)   1                   1               0.51            0.51         684
-idle (time.sleep)   0.5                 10              3.79            5.02         76
-idle (time.sleep)   0.5                 1               0.51            0.51         682
-idle (time.sleep)   0.2                 10              3.23            5.01         78
-idle (time.sleep)   0.2                 1               0.51            0.51         682
-spinning in Python  5                   10              10.77           12.54        50
-spinning in Python  5                   1               7.39            8.05         122
-spinning in Python  1                   10              5.44            6.55         68
-spinning in Python  1                   1               2.03            2.07         336
-spinning in Python  0.5                 10              5.43            5.80         70
-spinning in Python  0.5                 1               1.29            1.32         444
-spinning in Python  0.2                 10              5.32            5.36         70
-spinning in Python  0.2                 1               0.84            0.87         548
+idle (time.sleep)   5                   10              4.76            5.02         76
+idle (time.sleep)   5                   1               0.51            0.52         673
+idle (time.sleep)   1                   10              4.27            5.02         76
+idle (time.sleep)   1                   1               0.51            0.52         667
+idle (time.sleep)   0.5                 10              2.88            5.02         79
+idle (time.sleep)   0.5                 1               0.51            0.52         670
+idle (time.sleep)   0.2                 10              3.40            5.02         77
+idle (time.sleep)   0.2                 1               0.51            0.52         670
+spinning in Python  5                   10              11.09           12.53        50
+spinning in Python  5                   1               6.56            8.03         124
+spinning in Python  1                   10              6.45            6.53         68
+spinning in Python  1                   1               2.02            2.03         332
+spinning in Python  0.5                 10              4.73            5.78         72
+spinning in Python  0.5                 1               1.27            1.28         443
+spinning in Python  0.2                 10              3.57            5.33         76
+spinning in Python  0.2                 1               0.82            0.83         551
