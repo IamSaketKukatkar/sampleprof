@@ -1,0 +1,16 @@
+sampleprof diff validation, alpha 0.01, 8 profiles per group, 100 Hz asked, knob.py profiles had 3800 samples on average (knob rounds 2700, stdlib loops 12, 6 recorded at a time).
+{"date_utc": "2026-12-24T13:38:03+00:00", "python": "3.12.16", "implementation": "CPython", "gil_enabled": true, "system": "Darwin", "release": "25.6.0", "machine": "arm64", "cpu_count": 10, "load_average_at_start": [22.67, 29.9, 29.52]}
+
+A/A: same program, nothing changed, every pair diffed
+program              pairs  function tests  flagged (false alarms)  pairs with any flag  largest raw change seen (points)
+-------------------  -----  --------------  ----------------------  -------------------  --------------------------------
+knob.py (synthetic)  28     168             0                       0                    5.52
+ast (stdlib)         28     643             0                       0                    3.98
+json (stdlib)        28     196             0                       0                    1.97
+
+A/B: one function made slower, every before x after pair diffed
+change        true change (points)  mean measured  flagged SLOWER  other functions flagged slower
+------------  --------------------  -------------  --------------  ------------------------------
+step_c x1.1   +1.57                 +0.66          0/64            0
+step_c x1.25  +3.81                 +3.14          4/64            0
+step_c x1.5   +7.27                 +6.26          46/64           0

@@ -1,0 +1,163 @@
+{
+ "environment": {
+  "date_utc": "2026-12-24T14:15:08+00:00",
+  "python": "3.12.16",
+  "implementation": "CPython",
+  "gil_enabled": true,
+  "system": "Darwin",
+  "release": "25.6.0",
+  "machine": "arm64",
+  "cpu_count": 10,
+  "load_average_at_start": [
+   9.92,
+   20.88,
+   27.59
+  ]
+ },
+ "results": [
+  {
+   "wakeups": 156,
+   "median_late_ms": 3.1957089761272073,
+   "p90_late_ms": 5.014957985840738,
+   "max_rate_hz": 78.0,
+   "main_thread": "idle (time.sleep)",
+   "switch_interval_ms": 5.0,
+   "asked_ms": 10.0
+  },
+  {
+   "wakeups": 1362,
+   "median_late_ms": 0.5077500138431787,
+   "p90_late_ms": 0.5136250294744968,
+   "max_rate_hz": 681.0,
+   "main_thread": "idle (time.sleep)",
+   "switch_interval_ms": 5.0,
+   "asked_ms": 1.0
+  },
+  {
+   "wakeups": 155,
+   "median_late_ms": 3.1399999372661114,
+   "p90_late_ms": 5.014417003840208,
+   "max_rate_hz": 77.5,
+   "main_thread": "idle (time.sleep)",
+   "switch_interval_ms": 1.0,
+   "asked_ms": 10.0
+  },
+  {
+   "wakeups": 1369,
+   "median_late_ms": 0.5074580442160368,
+   "p90_late_ms": 0.5130829997360706,
+   "max_rate_hz": 684.5,
+   "main_thread": "idle (time.sleep)",
+   "switch_interval_ms": 1.0,
+   "asked_ms": 1.0
+  },
+  {
+   "wakeups": 152,
+   "median_late_ms": 3.786874944344163,
+   "p90_late_ms": 5.0151250418275595,
+   "max_rate_hz": 76.0,
+   "main_thread": "idle (time.sleep)",
+   "switch_interval_ms": 0.5,
+   "asked_ms": 10.0
+  },
+  {
+   "wakeups": 1363,
+   "median_late_ms": 0.507457927800715,
+   "p90_late_ms": 0.5130420215427876,
+   "max_rate_hz": 681.5,
+   "main_thread": "idle (time.sleep)",
+   "switch_interval_ms": 0.5,
+   "asked_ms": 1.0
+  },
+  {
+   "wakeups": 155,
+   "median_late_ms": 3.227791991084814,
+   "p90_late_ms": 5.0140420300886035,
+   "max_rate_hz": 77.5,
+   "main_thread": "idle (time.sleep)",
+   "switch_interval_ms": 0.2,
+   "asked_ms": 10.0
+  },
+  {
+   "wakeups": 1364,
+   "median_late_ms": 0.5074580442160368,
+   "p90_late_ms": 0.5138329472392797,
+   "max_rate_hz": 682.0,
+   "main_thread": "idle (time.sleep)",
+   "switch_interval_ms": 0.2,
+   "asked_ms": 1.0
+  },
+  {
+   "wakeups": 99,
+   "median_late_ms": 10.765374996699393,
+   "p90_late_ms": 12.539082914590836,
+   "max_rate_hz": 49.5,
+   "main_thread": "spinning in Python",
+   "switch_interval_ms": 5.0,
+   "asked_ms": 10.0
+  },
+  {
+   "wakeups": 245,
+   "median_late_ms": 7.390291011892259,
+   "p90_late_ms": 8.047250030562282,
+   "max_rate_hz": 122.5,
+   "main_thread": "spinning in Python",
+   "switch_interval_ms": 5.0,
+   "asked_ms": 1.0
+  },
+  {
+   "wakeups": 135,
+   "median_late_ms": 5.44387498870492,
+   "p90_late_ms": 6.554250032640994,
+   "max_rate_hz": 67.5,
+   "main_thread": "spinning in Python",
+   "switch_interval_ms": 1.0,
+   "asked_ms": 10.0
+  },
+  {
+   "wakeups": 673,
+   "median_late_ms": 2.0295419273898005,
+   "p90_late_ms": 2.0670410487800837,
+   "max_rate_hz": 336.5,
+   "main_thread": "spinning in Python",
+   "switch_interval_ms": 1.0,
+   "asked_ms": 1.0
+  },
+  {
+   "wakeups": 140,
+   "median_late_ms": 5.430708066560328,
+   "p90_late_ms": 5.803707996383309,
+   "max_rate_hz": 70.0,
+   "main_thread": "spinning in Python",
+   "switch_interval_ms": 0.5,
+   "asked_ms": 10.0
+  },
+  {
+   "wakeups": 888,
+   "median_late_ms": 1.2884579375386238,
+   "p90_late_ms": 1.3153329966589808,
+   "max_rate_hz": 444.0,
+   "main_thread": "spinning in Python",
+   "switch_interval_ms": 0.5,
+   "asked_ms": 1.0
+  },
+  {
+   "wakeups": 141,
+   "median_late_ms": 5.323707950301468,
+   "p90_late_ms": 5.355917043052614,
+   "max_rate_hz": 70.5,
+   "main_thread": "spinning in Python",
+   "switch_interval_ms": 0.2,
+   "asked_ms": 10.0
+  },
+  {
+   "wakeups": 1097,
+   "median_late_ms": 0.8415420781821012,
+   "p90_late_ms": 0.8727080896496773,
+   "max_rate_hz": 548.5,
+   "main_thread": "spinning in Python",
+   "switch_interval_ms": 0.2,
+   "asked_ms": 1.0
+  }
+ ]
+}

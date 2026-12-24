@@ -1,0 +1,68 @@
+{
+ "environment": {
+  "date_utc": "2026-12-24T13:30:33+00:00",
+  "python": "3.12.16",
+  "implementation": "CPython",
+  "gil_enabled": true,
+  "system": "Darwin",
+  "release": "25.6.0",
+  "machine": "arm64",
+  "cpu_count": 10,
+  "load_average_at_start": [
+   32.87,
+   35.8,
+   29.51
+  ]
+ },
+ "alpha": 0.01,
+ "profiles_per_group": 12,
+ "aa": {
+  "knob.py (synthetic)": {
+   "pairs": 66,
+   "functions_tested": 396,
+   "functions_flagged": 0,
+   "pairs_with_any_flag": 0,
+   "largest_share_change_seen_points": 14.777867882515078
+  },
+  "ast (stdlib)": {
+   "pairs": 66,
+   "functions_tested": 1875,
+   "functions_flagged": 1,
+   "pairs_with_any_flag": 1,
+   "largest_share_change_seen_points": 6.56493643561446
+  },
+  "json (stdlib)": {
+   "pairs": 66,
+   "functions_tested": 462,
+   "functions_flagged": 0,
+   "pairs_with_any_flag": 0,
+   "largest_share_change_seen_points": 6.283401399286193
+  }
+ },
+ "ab": [
+  {
+   "factor": 1.1,
+   "true_change_points": 1.5686274509803921,
+   "mean_measured_change_points": -1.3656036017522761,
+   "pairs": 144,
+   "detected": 0,
+   "other_functions_flagged_slower": 0
+  },
+  {
+   "factor": 1.25,
+   "true_change_points": 3.809523809523807,
+   "mean_measured_change_points": 4.241080873357893,
+   "pairs": 144,
+   "detected": 0,
+   "other_functions_flagged_slower": 0
+  },
+  {
+   "factor": 1.5,
+   "true_change_points": 7.272727272727275,
+   "mean_measured_change_points": 5.0943667981230165,
+   "pairs": 144,
+   "detected": 0,
+   "other_functions_flagged_slower": 0
+  }
+ ]
+}

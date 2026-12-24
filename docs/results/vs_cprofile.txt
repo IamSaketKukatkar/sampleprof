@@ -1,0 +1,64 @@
+sampleprof (100 Hz, 8 loops) versus cProfile (2 loops).
+{"date_utc": "2026-12-24T13:21:42+00:00", "python": "3.12.16", "implementation": "CPython", "gil_enabled": true, "system": "Darwin", "release": "25.6.0", "machine": "arm64", "cpu_count": 10, "load_average_at_start": [37.74, 31.3, 22.36]}
+
+Phases against a stopwatch (percent of the run; stopwatch = truth)
+workload  phase function       stopwatch  sampleprof total  cProfile cumulative
+--------  -------------------  ---------  ----------------  -------------------
+json      json_encode_pretty   83.5       80.5              96.8
+json      json_decode          9.6        10.8              1.9
+json      json_encode_compact  5.7        5.9               1.2
+regex     regex_compile_many   63.1       61.7              85.6
+regex     regex_substitute     19.7       19.4              7.8
+regex     regex_find_all       17.2       18.9              6.6
+ast       ast_parse            28.7       33.9              9.9
+ast       ast_walk_count       17.8       15.4              28.7
+ast       ast_visit            17.8       17.1              21.0
+ast       ast_unparse          32.3       31.3              39.2
+difflib   difflib_unified      66.5       67.2              61.4
+difflib   difflib_char_level   33.4       32.7              38.6
+sampleprof: mean |error| 1.5 points, max 5.2 points over 12 phases
+cprofile: mean |error| 10.0 points, max 22.5 points over 12 phases
+
+Function ranking by self time (no ground truth at this level)
+workload  samples  same #1  top-3  top-10  Spearman rank corr.  total disagreement %  cProfile time in C rows %
+--------  -------  -------  -----  ------  -------------------  --------------------  -------------------------
+json      1898     yes      2/3    6/10    0.50 (n=8)           31.3                  8
+regex     1644     NO       1/3    6/10    0.40 (n=23)          38.0                  33
+ast       2239     NO       2/3    8/10    0.74 (n=17)          36.3                  33
+difflib   1703     yes      2/3    7/10    0.42 (n=12)          11.9                  34
+
+Biggest functions (percent of self time):
+workload  function                                                                     sampleprof  cProfile, C folded in  cProfile raw
+--------  ---------------------------------------------------------------------------  ----------  ---------------------  ------------
+json      _make_iterencode.<locals>._iterencode_dict (json/encoder.py:334)             68.5        53.5                   46.5
+json      _make_iterencode.<locals>._iterencode_list (json/encoder.py:278)             8.9         32.6                   32.1
+json      JSONDecoder.raw_decode (json/decoder.py:344)                                 10.8        1.9                    1.9
+json      _make_iterencode.<locals>._iterencode (json/encoder.py:414)                  0.0         6.6                    6.6
+json      JSONEncoder.iterencode (json/encoder.py:205)                                 5.9         1.2                    1.2
+json      JSONEncoder.encode (json/encoder.py:183)                                     3.1         3.7                    3.2
+json      _timed (benchmarks/stdlib_workloads.py:59)                                   1.5         0.0                    0.0
+json      main (benchmarks/_child.py:58)                                               1.4         0.0                    0.0
+regex     _parse (re/_parser.py:512)                                                   9.2         19.8                   18.3
+regex     findall (re/__init__.py:209)                                                 18.9        6.6                    0.0
+regex     _shout (benchmarks/stdlib_workloads.py:128)                                  18.4        0.6                    0.4
+regex     _compile (re/_compiler.py:37)                                                10.2        14.1                   9.4
+regex     SubPattern.__getitem__ (re/_parser.py:168)                                   5.2         9.0                    5.9
+regex     sub (re/__init__.py:179)                                                     1.0         7.3                    0.0
+regex     SubPattern.getwidth (re/_parser.py:178)                                      6.4         5.0                    3.6
+regex     _parse_sub (re/_parser.py:452)                                               2.5         4.8                    4.0
+ast       parse (python3.12/ast.py:34)                                                 33.9        9.9                    1.9
+ast       NodeVisitor.visit (python3.12/ast.py:403)                                    12.8        9.9                    7.2
+ast       iter_fields (python3.12/ast.py:257)                                          8.3         11.8                   8.0
+ast       iter_child_nodes (python3.12/ast.py:269)                                     6.3         10.2                   7.8
+ast       NodeVisitor.generic_visit (python3.12/ast.py:409)                            3.9         9.8                    7.3
+ast       walk (python3.12/ast.py:369)                                                 3.3         9.0                    4.7
+ast       _Unparser.write (python3.12/ast.py:770)                                      5.1         3.3                    2.3
+ast       _Unparser._str_literal_helper.<locals>.escape_char (python3.12/ast.py:1186)  4.2         4.6                    3.3
+difflib   SequenceMatcher.find_longest_match (python3.12/difflib.py:305)               78.2        71.0                   47.8
+difflib   SequenceMatcher.__chain_b (python3.12/difflib.py:266)                        3.3         7.8                    4.1
+difflib   SequenceMatcher.get_matching_blocks (python3.12/difflib.py:421)              1.7         3.9                    2.7
+difflib   SequenceMatcher.quick_ratio (python3.12/difflib.py:622)                      2.6         3.6                    1.9
+difflib   _keep_original_ws.<locals>.<genexpr> (python3.12/difflib.py:717)             1.4         2.2                    1.5
+difflib   difflib_unified.<locals>.<genexpr> (benchmarks/stdlib_workloads.py:218)      1.9         0.7                    0.7
+difflib   SequenceMatcher.get_opcodes (python3.12/difflib.py:492)                      1.8         0.9                    0.6
+difflib   difflib_char_level.<locals>.<genexpr> (benchmarks/stdlib_workloads.py:222)   1.5         0.5                    0.5
