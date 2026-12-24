@@ -1,0 +1,53 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sampleprof"
+version = "0.1.0"
+description = "A low-overhead sampling CPU profiler for Python with flame graphs and a statistical 'what got slower' diff."
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+authors = [{ name = "Saket Kukatkar" }]
+keywords = ["profiler", "sampling", "flame-graph", "performance", "regression", "cpu"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Software Development :: Debuggers",
+    "Topic :: System :: Benchmark",
+]
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.5", "pip-audit>=2.7", "bandit>=1.7"]
+
+[project.scripts]
+sampleprof = "sampleprof.cli:main"
+
+[tool.setuptools]
+packages = ["sampleprof"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+extend-exclude = [".venv"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "S"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["S101", "S108", "S311", "S603", "S607"]
+# Benchmarks start their own child interpreters with a fixed argv and use
+# seeded pseudo-random numbers for repeatable workloads; nothing is untrusted.
+"benchmarks/*" = ["S311", "S603", "S607"]
+# The sampler jitters its interval with a seeded PRNG; this is statistics, not security.
+"sampleprof/sampler.py" = ["S311"]
+"sampleprof/stats.py" = ["S311"]
+# The embedded CSS and JavaScript have long lines; wrapping them would change the CSP hashes for no gain.
+"sampleprof/html.py" = ["E501"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
