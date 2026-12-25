@@ -657,7 +657,7 @@ line on stderr; the only traceback you will see is your own program's.
   once (same biases, lower achieved rate). No accuracy or overhead numbers
   were collected there, so treat it as unsupported.
 * **Tested on one machine.** Every number here is from one Apple-silicon
-  laptop running macOS. CI runs the tests on Linux, macOS and Windows, but
+  laptop running macOS. CI runs the tests on Linux and Windows, but
   the accuracy and overhead figures were not re-measured there. Windows'
   coarser timer (about 15 ms) will lower the achievable rate.
 * `sys._current_frames()` is a CPython implementation detail; other Python
